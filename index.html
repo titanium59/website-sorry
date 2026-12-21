@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #d87994;
+    --dark: #704251;
+    --cream: #fff9f5;
+}
+
+body {
+    min-height: 100vh;
+    background: #fce9ed;
+    color: var(--dark);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 16px;
+}
+
+.scene {
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    animation: sceneIn .8s ease both;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #b27b8b;
+    margin-bottom: 22px;
+}
+
+.heading {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(42px, 9vw, 65px);
+    color: #c45f7d;
+    font-weight: 600;
+}
+
+.subheading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.7;
+    margin: 14px auto 28px;
+    max-width: 390px;
+}
+
+/* ENVELOPE */
+
+.envelope-wrap {
+    margin: 55px auto 30px;
+    width: 260px;
+    height: 175px;
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+    background: #e8a1b2;
+    border-radius: 5px;
+    box-shadow: 0 18px 40px #a85b7330;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f3bdca;
+    clip-path: polygon(0 0, 50% 65%, 100% 0);
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #d77d97;
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    top: 64px;
+    left: 108px;
+    z-index: 5;
+    font-size: 38px;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: -36px;
+    width: 100%;
+    color: #a66d7c;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* BUTTONS */
+
+.primary {
+    background: #c96783;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 14px 30px;
+    font-size: 13px;
+    letter-spacing: .5px;
+    box-shadow: 0 7px 20px #c9678340;
+    transition: .3s;
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+    background: #af4d6b;
+}
+
+.secondary {
+    background: transparent;
+    color: #b36a81;
+    border: 1px solid #dba1b1;
+    border-radius: 40px;
+    padding: 12px 23px;
+    font-size: 12px;
+}
+
+/* LETTER */
+
+.letter-card {
+    background: var(--cream);
+    padding: 40px 30px;
+    border-radius: 4px;
+    box-shadow: 0 15px 45px #aa62721c;
+    border: 1px solid #f4d9df;
+    position: relative;
+}
+
+.letter-card::before {
+    content: "♥";
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    color: #e8a1b2;
+}
+
+.letter-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+/* PHOTO STORY */
+
+.photo-frame {
+    background: white;
+    padding: 12px 12px 25px;
+    box-shadow: 0 15px 35px #a85b7325;
+    transform: rotate(-1.5deg);
+    margin: 25px auto;
+    max-width: 390px;
+    transition: .4s;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    background: #f4e0e5;
+}
+
+.photo-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: #a95875;
+    padding-top: 17px;
+}
+
+.progress {
+    width: 100%;
+    max-width: 250px;
+    height: 3px;
+    background: #f0cbd5;
+    margin: 25px auto;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #c96783;
+    transition: width .5s;
+}
+
+.photo-count {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b27b8b;
+    margin-top: 20px;
+}
+
+.nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+/* APOLOGY */
+
+.apology-card {
+    background: #fffaf7;
+    padding: 38px 28px;
+    border-radius: 6px;
+    box-shadow: 0 15px 40px #a85b7320;
+}
+
+.apology-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.8;
+    margin: 18px 0;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: #c45f7d;
+    margin-top: 30px;
+}
+
+/* FINAL */
+
+.big-heart {
+    font-size: 90px;
+    animation: heartbeat 1.2s infinite;
+    margin: 30px 0;
+}
+
+.heart-rain {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+    animation: rain 3s linear forwards;
+}
+
+@keyframes sceneIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.17); }
+}
+
+@keyframes rain {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 450px) {
+    .photo-frame img {
+        height: 300px;
+    }
+
+    .letter-card {
+        padding: 30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- SCENE 1: ENVELOPE -->
+
+    <section class="scene" id="scene1">
+
+        <div class="eyebrow">A little something for you</div>
+
+        <h1 class="heading">Hey, my love.</h1>
+
+        <p class="subheading">
+            I have something I want you to see.
+            I made this just for you. ❤️
+        </p>
+
+        <div class="envelope-wrap" onclick="openEnvelope()">
+            <div class="envelope" id="envelope">
+                <div class="seal">❤️</div>
+            </div>
+            <div class="envelope-label">TAP TO OPEN</div>
+        </div>
+
+    </section>
+
+
+    <!-- SCENE 2: LETTER -->
+
+    <section class="scene hidden" id="scene2">
+
+        <div class="eyebrow">A letter from me to you</div>
+
+        <div class="letter-card">
+
+            <h1 class="heading">Dear Kanika,</h1>
+
+            <p>
+                Before I say anything else,
+                I want you to take a little trip
+                down memory lane with me.
+            </p>
+
+            <p>
+                Because no matter what happens,
+                all these little moments mean
+                the world to me.
+            </p>
+
+            <p>
+                So, turn the page...
+            </p>
+
+            <button class="primary" onclick="showPhotos()">
+                Turn the page →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCENE 3: PHOTO STORY -->
+
+    <section class="scene hidden" id="scene3">
+
+        <div class="eyebrow">Chapter one · Our memories</div>
+
+        <h1 class="heading">Remember this?</h1>
+
+        <p class="subheading">
+            Every picture holds a little piece of us.
+        </p>
+
+        <div class="photo-frame" id="photoFrame">
+
+            <img id="photo" src="photos/photo1.jpeg" alt="Our memory">
+
+            <div class="photo-caption" id="caption">
+                Our favourite memory ❤️
+            </div>
+
+        </div>
+
+        <div class="photo-count" id="counter">
+            MEMORY 01 / 05
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"
+                 style="width:20%"></div>
+        </div>
+
+        <div class="nav">
+
+            <button class="secondary" onclick="previousPhoto()">
+                ← Previous
+            </button>
+
+            <button class="primary" id="nextButton"
+                    onclick="nextPhoto()">
+                Next memory →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCENE 4: APOLOGY -->
+
+    <section class="scene hidden" id="scene4">
+
+        <div class="eyebrow">Something from my heart</div>
+
+        <div class="apology-card">
+
+            <h1 class="heading">I'm sorry.</h1>
+
+            <p>
+                Kanika, I know that things weren't
+                okay, and I know I may have hurt you.
+            </p>
+
+            <p>
+                I don't want to dismiss your feelings
+                or pretend that saying sorry fixes
+                everything.
+            </p>
+
+            <p>
+                I just want you to know that you
+                matter to me. Your happiness matters.
+                Your feelings matter, but so does mine. And I want to make things right. You mean the world to me and I dont want to leave you over a single fight that we had. You said somethings, I did too and I am really sorry for my words and my actions.
+                I want you to know that I am here for you always so if you wanna talk just call me. (Please *kissy face*)
+            </p>
+
+            <p>
+                I know I can't change what happened,
+                but I can learn from it and show you
+                through my actions that I mean it.
+            </p>
+
+            <p>
+                I love you. And I'm genuinely sorry.
+            </p>
+
+            <div class="signature">
+                Always yours ❤️
+            </div>
+
+            <br>
+
+            <button class="primary" onclick="showFinal()">
+                One last thing...
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCENE 5: FINAL -->
+
+    <section class="scene hidden" id="scene5">
+
+        <div class="eyebrow">Just one question</div>
+
+        <div class="big-heart">❤️</div>
+
+        <h1 class="heading">Can we smile again?</h1>
+
+        <p class="subheading">
+            I miss your smile. And I hope I get
+            to be the reason behind it again.
+        </p>
+
+        <button class="primary" onclick="celebrate()">
+            Sending you a hug 🥺
+        </button>
+
+        <div id="finalMessage" class="hidden">
+            <h1 class="heading" style="font-size:38px;margin-top:30px">
+                I love you, Kanika! ❤️
+            </h1>
+            <p class="subheading">
+                Thank you for being you. 🥹
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// ADD YOUR PHOTOS AND CAPTIONS HERE
+
+const memories = [
+
+    {
+        image: "photos/photo1.jpeg",
+        caption: "Our favourite memory ❤️"
+    },
+
+    {
+        image: "photos/photo2.jpeg",
+        caption: "That beautiful day 🥹"
+    },
+
+    {
+        image: "photos/photo3.jpeg",
+        caption: "Just you and me 💗"
+    },
+
+    {
+        image: "photos/photo4.jpeg",
+        caption: "One I'll never forget"
+    },
+
+    {
+        image: "photos/photo5.jpeg",
+        caption: "My favourite person ❤️"
+    }
+
+];
+
+let currentPhoto = 0;
+
+function changeScene(number) {
+
+    document.querySelectorAll(".scene").forEach(scene => {
+        scene.classList.add("hidden");
+    });
+
+    const target = document.getElementById("scene" + number);
+
+    target.classList.remove("hidden");
+
+    // Restart entrance animation
+    target.style.animation = "none";
+    void target.offsetWidth;
+    target.style.animation = "sceneIn .8s ease both";
+
+    window.scrollTo(0, 0);
+}
+
+function openEnvelope() {
+
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    setTimeout(() => {
+        changeScene(2);
+    }, 850);
+}
+
+function showPhotos() {
+    currentPhoto = 0;
+    updatePhoto();
+    changeScene(3);
+}
+
+function updatePhoto() {
+
+    const memory = memories[currentPhoto];
+
+    const photo = document.getElementById("photo");
+
+    photo.style.opacity = "0";
+
+    setTimeout(() => {
+
+        photo.src = memory.image;
+
+        document.getElementById("caption").textContent =
+            memory.caption;
+
+        photo.onload = () => {
+            photo.style.opacity = "1";
+        };
+
+        // Also show broken image if file is missing
+        photo.onerror = () => {
+            photo.style.opacity = "1";
+            console.error("Missing photo:", memory.image);
+        };
+
+    }, 180);
+
+    document.getElementById("counter").textContent =
+        `MEMORY ${String(currentPhoto + 1).padStart(2, '0')} / ${String(memories.length).padStart(2, '0')}`;
+
+    document.getElementById("progressFill").style.width =
+        ((currentPhoto + 1) / memories.length * 100) + "%";
+
+    document.getElementById("nextButton").textContent =
+        currentPhoto === memories.length - 1
+        ? "Continue to my letter →"
+        : "Next memory →";
+}
+
+function nextPhoto() {
+
+    if (currentPhoto < memories.length - 1) {
+        currentPhoto++;
+        updatePhoto();
+    } else {
+        changeScene(4);
+    }
+}
+
+function previousPhoto() {
+
+    if (currentPhoto > 0) {
+        currentPhoto--;
+        updatePhoto();
+    }
+}
+
+function showFinal() {
+    changeScene(5);
+}
+
+function celebrate() {
+
+    document.getElementById("finalMessage")
+        .classList.remove("hidden");
+
+    // Heart animation
+    for (let i = 0; i < 45; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart-rain";
+            heart.textContent = ["❤️", "💕", "💗", "💖"][Math.floor(Math.random() * 4)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.top = "-30px";
+            heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 3000);
+
+        }, i * 65);
+    }
+}
+
+</script>
+
+</body>
+</html>
